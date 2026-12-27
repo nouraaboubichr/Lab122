@@ -68,14 +68,9 @@ mvn -f product-service/pom.xml spring-boot:run
 mvn -f order-service/pom.xml spring-boot:run
 ```
 Les URLs locales par défaut ciblent localhost:8081 et localhost:8082.
+<img width="307" height="96" alt="image" src="https://github.com/user-attachments/assets/9ab14d40-72ba-410b-a28f-218e35c87e8c" />
+<img width="290" height="85" alt="image" src="https://github.com/user-attachments/assets/fc25f677-9c6e-4776-9b04-c00cfdd13fc9" />
+<img width="285" height="74" alt="image" src="https://github.com/user-attachments/assets/f8a6bf13-c431-4f3c-8cc6-3f002d9bef7c" />
 
-## Tests Java hors Docker
-Le dossier local contient un test de la logique partagée et un serveur HTTP de test JDK, sans Spring Boot. Depuis la racine (Bash) :
-```bash
-mkdir -p local/classes
-find user-service product-service order-service -name '*.java' | grep -E '/(model|service)/' > local/sources.txt
-echo local/LocalChecks.java >> local/sources.txt
-javac -d local/classes @local/sources.txt
-java -cp local/classes LocalChecks
-```
-Les vérifications locales valident les modèles, les opérations en mémoire, la création d'une commande et le refus en cas d'erreur. Le code Spring Boot, la compilation Maven complète et le déploiement Docker ne sont pas exécutés dans l'environnement de création du ZIP.
+
+
